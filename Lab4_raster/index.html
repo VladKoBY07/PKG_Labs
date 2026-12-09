@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Растровые алгоритмы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Растровые алгоритмы</h1>
+  </header>
+
+  <main>
+    <aside class="settings">
+      <h2>Отрезок</h2>
+
+      <div class="field-row">
+        <div>
+          <label for="x1">x₁</label>
+          <input id="x1" type="number" value="2">
+        </div>
+        <div>
+          <label for="y1">y₁</label>
+          <input id="y1" type="number" value="3">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label for="x2">x₂</label>
+          <input id="x2" type="number" value="16">
+        </div>
+        <div>
+          <label for="y2">y₂</label>
+          <input id="y2" type="number" value="10">
+        </div>
+      </div>
+
+      <h2>Окружность</h2>
+
+      <div class="field-row">
+        <div>
+          <label for="xc">xc</label>
+          <input id="xc" type="number" value="10">
+        </div>
+        <div>
+          <label for="yc">yc</label>
+          <input id="yc" type="number" value="7">
+        </div>
+        <div>
+          <label for="radius">R</label>
+          <input id="radius" type="number" value="5" min="1">
+        </div>
+      </div>
+
+      <h2>Вид</h2>
+
+      <label for="cell">Размер клетки, px</label>
+      <input id="cell" type="number" value="30" min="8" max="80">
+
+      <div class="options">
+        <label>
+          <input type="checkbox" id="useStep" checked>
+          Пошаговый алгоритм
+        </label>
+        <label>
+          <input type="checkbox" id="useDDA" checked>
+          ЦДА
+        </label>
+        <label>
+          <input type="checkbox" id="useBresenham" checked>
+          Брезенхем: отрезок
+        </label>
+        <label>
+          <input type="checkbox" id="useCircle" checked>
+          Брезенхем: окружность
+        </label>
+      </div>
+
+      <p class="note">
+        Целочисленная точка (x, y) — это клетка сетки; её центр лежит
+        в позиции подписи x по горизонтали и y по вертикали.<br><br>
+        Перетащите P₁ или P₂ мышью. Двумя пальцами на тачпаде можно
+        двигать график в любую сторону.<br><br>
+        Если клетку закрасили несколько алгоритмов, она делится на цветные полосы.
+      </p>
+    </aside>
+
+    <section class="workspace">
+      <canvas id="canvas"></canvas>
+
+      <div class="legend">
+        <span><i style="background: var(--step)"></i>Пошаговый</span>
+        <span><i style="background: var(--dda)"></i>ЦДА</span>
+        <span><i style="background: var(--bresenham)"></i>Брезенхем</span>
+        <span><i style="background: var(--circle)"></i>Окружность</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Алгоритм</th>
+            <th>Клеток</th>
+            <th>Среднее время, мс</th>
+            <th>Повторений</th>
+          </tr>
+        </thead>
+        <tbody id="timing"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
